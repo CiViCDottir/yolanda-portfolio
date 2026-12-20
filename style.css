@@ -4,6 +4,7 @@
   --ink: #1B2A3A;
   --bg: #F6F9FB;
   --white: #FFFFFF;
+  --navy-light: #15335F;
 }
 
 * {
@@ -114,21 +115,21 @@ body {
 
 .cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(2, 1fr);
   gap: 1.5rem;
   margin-top: 1.5rem;
   counter-reset: card;
 }
 
 .card {
-  background: var(--white);
+  background: var(--navy-light);
+  color: var(--white);
   border-radius: 12px;
   padding: 1.75rem;
   border-top: 4px solid var(--teal);
-  box-shadow: 0 4px 14px rgba(11, 37, 69, 0.08);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
   counter-increment: card;
   transition: transform 0.2s, box-shadow 0.2s;
-  color: var(--ink);
 }
 
 .card::before {
@@ -147,7 +148,7 @@ body {
 }
 
 .card h3 {
-  color: var(--navy);
+  color: var(--white);
   font-size: 1.15rem;
   margin-bottom: 0.5rem;
 }
@@ -155,4 +156,16 @@ body {
 .card p {
   font-size: 0.98rem;
   max-width: none;
+}
+
+@media (max-width: 1000px) {
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
 }
