@@ -169,3 +169,93 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
+.timeline {
+  position: relative;
+  margin-top: 2rem;
+  padding-left: 2rem;
+  border-left: 3px solid var(--teal);
+}
+
+.job {
+  position: relative;
+  background: var(--navy-light);
+  border-radius: 12px;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.job::before {
+  content: "";
+  position: absolute;
+  left: calc(-2rem - 9.5px);
+  top: 1.6rem;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--teal);
+  border: 3px solid var(--navy);
+}
+
+.job summary {
+  display: grid;
+  gap: 0.2rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.job summary::-webkit-details-marker {
+  display: none;
+}
+
+.job-date {
+  color: var(--teal);
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+}
+
+.job-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.job-org {
+  opacity: 0.8;
+  font-size: 0.95rem;
+}
+
+.job summary::after {
+  content: "+ Show details";
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--teal);
+}
+
+.job[open] summary::after {
+  content: "– Hide details";
+}
+
+.job .job-intro {
+  margin-top: 1rem;
+  font-size: 1rem;
+  font-style: italic;
+  opacity: 0.9;
+  max-width: none;
+}
+
+.job ul {
+  margin-top: 1rem;
+  padding-left: 1.25rem;
+}
+
+.job li {
+  margin-bottom: 0.4rem;
+  font-size: 0.98rem;
+}
+
+.job h4 {
+  margin-top: 1rem;
+  color: var(--teal);
+  font-size: 1rem;
+}
