@@ -398,11 +398,6 @@ main > section:nth-of-type(even)::before {
   counter-increment: step;
 }
 
-.step:nth-child(odd) {
-  background: rgba(21, 51, 95, 0.45);
-  border-radius: 16px;
-}
-
 .step-icon {
   justify-self: end;
   margin-right: 1.5rem;
@@ -503,6 +498,94 @@ main > section:nth-of-type(even)::before {
   100% {
     box-shadow: 0 0 0 0 rgba(19, 168, 158, 0);
   }
+}
+
+/* "Read more" link on each journey step */
+.more-link {
+  display: inline-block;
+  margin-top: 0.75rem;
+  color: var(--teal);
+  font-weight: 700;
+  font-size: 0.92rem;
+  text-decoration: none;
+}
+
+.more-link:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Role detail pages ---------- */
+.role-hero {
+  padding: 4rem 8% 3rem;
+  background:
+    radial-gradient(circle at 85% 20%, rgba(19, 168, 158, 0.22), transparent 45%),
+    linear-gradient(135deg, var(--navy), #0F3A63);
+  border-bottom: 1px solid var(--navy-light);
+}
+
+.role-hero h1 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  margin: 0.5rem 0;
+}
+
+.role-block {
+  margin-bottom: 3.5rem;
+}
+
+.section .role-meta {
+  color: var(--teal);
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-bottom: 1rem;
+}
+
+.section .role-intro {
+  font-style: italic;
+  opacity: 0.9;
+  margin-bottom: 1.5rem;
+}
+
+.duties {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 0.9rem;
+  margin-top: 1rem;
+}
+
+.duties li {
+  background: var(--navy-light);
+  border-left: 4px solid var(--teal);
+  border-radius: 8px;
+  padding: 0.85rem 1.1rem;
+  font-size: 0.98rem;
+}
+
+.role-pager {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.role-pager a {
+  display: inline-block;
+  padding: 0.7rem 1.4rem;
+  border: 2px solid var(--teal);
+  border-radius: 999px;
+  color: var(--white);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: background 0.2s, color 0.2s;
+}
+
+.role-pager a:hover {
+  background: var(--teal);
+  color: var(--navy);
 }
 
 /* ---------- Skills ---------- */
