@@ -208,6 +208,18 @@ section[id] {
   color: var(--teal);
 }
 
+/* ---------- Scroll reveal ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
 /* ---------- Major Achievements (cards) ---------- */
 .cards {
   display: grid;
