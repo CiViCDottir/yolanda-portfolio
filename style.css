@@ -6,6 +6,7 @@
 :root {
   --navy: #0B2545;
   --navy-light: #15335F;
+  --band: #081B33;
   --teal: #13A89E;
   --ink: #1B2A3A;
   --bg: #F6F9FB;
@@ -29,6 +30,7 @@ body {
   color: var(--white);
   background: var(--navy);
   line-height: 1.6;
+  overflow-x: hidden;
 }
 
 h1, h2, h3, h4,
@@ -220,6 +222,28 @@ section[id] {
   transform: none;
 }
 
+/* ---------- Alternating angled bands ---------- */
+/* Every second section gets a darker full-width background */
+main > section:nth-of-type(even) {
+  position: relative;
+  isolation: isolate;
+  padding-top: 6rem;
+  padding-bottom: 6rem;
+}
+
+main > section:nth-of-type(even)::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  margin-left: -50vw;
+  background: var(--band);
+  clip-path: polygon(0 3.5rem, 100% 0, 100% calc(100% - 3.5rem), 0 100%);
+}
+
 /* ---------- Major Achievements (cards) ---------- */
 .cards {
   display: grid;
@@ -366,8 +390,32 @@ section[id] {
 }
 
 .skill {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 1rem;
+  align-items: start;
   border-left: 4px solid var(--teal);
   padding: 0.25rem 0 0.25rem 1.25rem;
+}
+
+.skill .icon {
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: rgba(19, 168, 158, 0.15);
+}
+
+.skill .icon svg {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: var(--teal);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .skill h3 {
@@ -504,6 +552,10 @@ footer {
   .hero {
     grid-template-columns: 1fr;
     padding: 3rem 6%;
+  }
+
+  main > section:nth-of-type(even)::before {
+    clip-path: polygon(0 2rem, 100% 0, 100% calc(100% - 2rem), 0 100%);
   }
 }
 
