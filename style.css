@@ -5,6 +5,7 @@
   --bg: #F6F9FB;
   --white: #FFFFFF;
   --navy-light: #15335F;
+  --font-heading: "Poppins", system-ui, sans-serif;
 }
 
 * {
@@ -14,10 +15,25 @@
 }
 
 body {
-  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   color: var(--white);
   background: var(--navy);
   line-height: 1.6;
+}
+
+h1, h2, h3, h4,
+.job-title,
+.card::before,
+.stats strong {
+  font-family: var(--font-heading);
+}
+
+.hero h1 {
+  font-weight: 800;
+}
+
+.section h2 {
+  font-weight: 700;
 }
 
 .hero {
