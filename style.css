@@ -1,17 +1,27 @@
+/* ==========================================================
+   Yolanda Burger | Virtual CV
+   ========================================================== */
+
+/* ---------- Colours and fonts ---------- */
 :root {
   --navy: #0B2545;
+  --navy-light: #15335F;
   --teal: #13A89E;
   --ink: #1B2A3A;
   --bg: #F6F9FB;
   --white: #FFFFFF;
-  --navy-light: #15335F;
   --font-heading: "Poppins", system-ui, sans-serif;
 }
 
+/* ---------- Base ---------- */
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
@@ -28,23 +38,59 @@ h1, h2, h3, h4,
   font-family: var(--font-heading);
 }
 
-.hero h1 {
-  font-weight: 800;
+section[id] {
+  scroll-margin-top: 4rem;
 }
 
-.section h2 {
-  font-weight: 700;
+/* ---------- Navigation ---------- */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.75rem;
+  padding: 1rem 6%;
+  background: rgba(11, 37, 69, 0.95);
+  border-bottom: 1px solid var(--navy-light);
 }
 
+.nav a {
+  color: var(--white);
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding-bottom: 0.2rem;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.nav a:hover {
+  color: var(--teal);
+  border-bottom-color: var(--teal);
+}
+
+/* ---------- Hero ---------- */
 .hero {
+  position: relative;
+  overflow: hidden;
   display: grid;
   grid-template-columns: 1.4fr 1fr;
   align-items: center;
   gap: 3rem;
   padding: 5rem 8%;
   min-height: 80vh;
-  background: var(--navy);
+  background:
+    radial-gradient(circle at 80% 30%, rgba(19, 168, 158, 0.25), transparent 45%),
+    linear-gradient(135deg, var(--navy), #0F3A63);
   color: var(--white);
+}
+
+.hero-text,
+.hero-photo {
+  position: relative;
+  z-index: 1;
 }
 
 .eyebrow {
@@ -57,6 +103,7 @@ h1, h2, h3, h4,
 
 .hero h1 {
   font-size: clamp(2.8rem, 7vw, 5rem);
+  font-weight: 800;
   line-height: 1.05;
   margin: 0.5rem 0;
 }
@@ -93,26 +140,56 @@ h1, h2, h3, h4,
   aspect-ratio: 4 / 5;
   object-fit: cover;
   border-radius: 16px;
-  border: 4px solid var(--teal);
-  background: #1d3a63;
+  background: #1D3A63;
   justify-self: center;
+  box-shadow:
+    0 0 0 4px var(--teal),
+    18px 18px 0 4px rgba(19, 168, 158, 0.25),
+    0 25px 50px rgba(0, 0, 0, 0.4);
 }
 
-@media (max-width: 800px) {
-  .hero {
-    grid-template-columns: 1fr;
-    padding: 3rem 6%;
+/* ECG line along the bottom of the hero */
+.ecg {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+
+.ecg path {
+  fill: none;
+  stroke: var(--teal);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.5;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 3.5s ease-out 0.5s forwards;
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
   }
 }
 
+/* ---------- Sections (shared) ---------- */
 .section {
   max-width: 900px;
   margin: 0 auto;
   padding: 4rem 6%;
 }
 
+.section.wide {
+  max-width: 1200px;
+}
+
 .section h2 {
   font-size: 2rem;
+  font-weight: 700;
   color: var(--white);
   margin-bottom: 1.5rem;
   padding-bottom: 0.5rem;
@@ -125,13 +202,16 @@ h1, h2, h3, h4,
   max-width: 65ch;
 }
 
-.section.wide {
-  max-width: 1200px;
+.subhead {
+  margin-top: 2.5rem;
+  font-size: 1.15rem;
+  color: var(--teal);
 }
 
+/* ---------- Major Achievements (cards) ---------- */
 .cards {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 1.5rem;
   margin-top: 1.5rem;
   counter-reset: card;
@@ -160,7 +240,7 @@ h1, h2, h3, h4,
 
 .card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 10px 24px rgba(11, 37, 69, 0.15);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
 }
 
 .card h3 {
@@ -174,18 +254,7 @@ h1, h2, h3, h4,
   max-width: none;
 }
 
-@media (max-width: 1000px) {
-  .cards {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 600px) {
-  .cards {
-    grid-template-columns: 1fr;
-  }
-}
-
+/* ---------- Experience (timeline) ---------- */
 .timeline {
   position: relative;
   margin-top: 2rem;
@@ -260,6 +329,12 @@ h1, h2, h3, h4,
   max-width: none;
 }
 
+.job h4 {
+  margin-top: 1rem;
+  color: var(--teal);
+  font-size: 1rem;
+}
+
 .job ul {
   margin-top: 1rem;
   padding-left: 1.25rem;
@@ -270,12 +345,7 @@ h1, h2, h3, h4,
   font-size: 0.98rem;
 }
 
-.job h4 {
-  margin-top: 1rem;
-  color: var(--teal);
-  font-size: 1rem;
-}
-
+/* ---------- Skills ---------- */
 .skills {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -299,12 +369,7 @@ h1, h2, h3, h4,
   max-width: none;
 }
 
-@media (max-width: 700px) {
-  .skills {
-    grid-template-columns: 1fr;
-  }
-}
-
+/* ---------- Qualifications and training ---------- */
 .quals {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -330,12 +395,6 @@ h1, h2, h3, h4,
   max-width: none;
 }
 
-.subhead {
-  margin-top: 2.5rem;
-  font-size: 1.15rem;
-  color: var(--teal);
-}
-
 .tags {
   list-style: none;
   display: flex;
@@ -352,12 +411,7 @@ h1, h2, h3, h4,
   font-size: 0.92rem;
 }
 
-@media (max-width: 700px) {
-  .quals {
-    grid-template-columns: 1fr;
-  }
-}
-
+/* ---------- Contact and references ---------- */
 .contact-intro {
   margin-top: 0.5rem;
 }
@@ -416,6 +470,7 @@ h1, h2, h3, h4,
   opacity: 0.8;
 }
 
+/* ---------- Footer ---------- */
 footer {
   text-align: center;
   padding: 2rem;
@@ -424,38 +479,43 @@ footer {
   border-top: 1px solid var(--navy-light);
 }
 
-html {
-  scroll-behavior: smooth;
+/* ==========================================================
+   Responsive rules (keep these at the bottom)
+   ========================================================== */
+@media (max-width: 1000px) {
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
-section[id] {
-  scroll-margin-top: 4rem;
+@media (max-width: 800px) {
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 3rem 6%;
+  }
 }
 
-.nav {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 0.5rem 1.75rem;
-  padding: 1rem 6%;
-  background: rgba(11, 37, 69, 0.95);
-  border-bottom: 1px solid var(--navy-light);
+@media (max-width: 700px) {
+  .skills,
+  .quals {
+    grid-template-columns: 1fr;
+  }
 }
 
-.nav a {
-  color: var(--white);
-  text-decoration: none;
-  font-size: 0.95rem;
-  font-weight: 600;
-  padding-bottom: 0.2rem;
-  border-bottom: 2px solid transparent;
-  transition: color 0.2s, border-color 0.2s;
+@media (max-width: 600px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
 }
 
-.nav a:hover {
-  color: var(--teal);
-  border-bottom-color: var(--teal);
+/* Respect visitors who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .ecg path {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
 }
